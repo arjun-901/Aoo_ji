@@ -1,0 +1,132 @@
+.food-display {
+    max-width: 1200px;
+    margin: 3rem auto 5rem auto;
+    padding: 0 1.5rem;
+    font-family: 'Poppins', sans-serif;
+    color: #222;
+  }
+  
+  .food-display h2 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+    color: #5e17eb;
+  }
+  
+  .food-display h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    border-bottom: 3px solid #ff6b6b;
+    margin: 8px auto 0 auto;
+    border-radius: 3px;
+  }
+  
+  /* Grid container */
+  .food-display-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem 1.8rem;
+    margin-top: 2.2rem;
+  }
+  
+  /* Since each FoodItem is a separate component with props,
+     we will apply the card styling inside FoodDisplay via a wrapping div */
+  
+  .food-card-wrapper {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgb(94 23 235 / 8%);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  
+  .food-card-wrapper:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 30px rgb(94 23 235 / 0.17);
+  }
+  
+  /* Image styling */
+  .food-card-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    background: #f0f0f0;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+  
+  .food-card-wrapper:hover .food-card-img {
+    transform: scale(1.05);
+  }
+  
+  /* Text container */
+  .food-card-text {
+    padding: 1.5rem 1.8rem 2rem 1.8rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  
+  .food-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #5e17eb;
+    margin: 0;
+  }
+  
+  .food-description {
+    font-size: 0.9rem;
+    color: #555959;
+    line-height: 1.4;
+    flex-grow: 1;
+  }
+  
+  .food-price {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ff6b6b;
+    text-align: right;
+    margin-top: auto;
+  }
+  
+  /* Responsive tweaks */
+  @media (max-width: 900px) {
+    .food-display h2 {
+      font-size: 2rem;
+    }
+    .food-card-img {
+      height: 160px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .food-display {
+      padding: 0 1rem;
+    }
+    .food-display h2 {
+      font-size: 1.75rem;
+    }
+    .food-card-img {
+      height: 140px;
+    }
+    .food-name {
+      font-size: 1.2rem;
+    }
+    .food-price {
+      font-size: 1.05rem;
+    }
+  }
+  

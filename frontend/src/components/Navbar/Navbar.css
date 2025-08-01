@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Montserrat:wght@800&family=Inter:wght@400;600&display=swap');
+
+:root {
+  --nav-bg: #fff;
+  --nav-accent: #ec2f4b;
+  --nav-main: #6139e2;
+  --nav-shadow: 0 4px 15px rgba(97,57,226,0.1);
+  --nav-radius: 1rem;
+  --nav-mobile-bg: #fbf8ff;
+  --nav-menu-active: var(--nav-main);
+  --nav-menu-hover: #f7f3ff;
+  --nav-logo-accent: #fff03d;
+}
+
+.navbar-modern {
+  max-width: 100vw;
+  margin: 1vw auto 0 auto;
+  background: var(--nav-bg);
+  border-radius: var(--nav-radius);
+  box-shadow: var(--nav-shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  min-height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 110;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.nav-logo {
+  font-family: 'Montserrat', 'Quicksand', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--nav-main);
+  letter-spacing: -1.5px;
+  position: relative;
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: none;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  flex-shrink: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.navbar-menu::-webkit-scrollbar {
+  display: none;
+}
+
+.navbar-menu a,
+.navbar-menu .active {
+  text-decoration: none;
+  color: #2a2951;
+  background: none;
+  border-radius: 20px;
+  padding: 0.3rem 0.9rem;
+  transition: background 0.17s, color 0.2s;
+  cursor: pointer;
+  letter-spacing: 0.1px;
+  display: inline-block;
+}
+
+.navbar-menu a:hover,
+.navbar-menu .active {
+  background: var(--nav-menu-hover);
+  color: var(--nav-menu-active);
+  border-bottom: 2px solid var(--nav-main);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.nav-icon img {
+  width: 22px;
+  opacity: 1;
+  cursor: pointer;
+}
+
+.nav-cart img {
+  width: 22px;
+}
+
+.nav-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: var(--nav-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--nav-accent);
+}
+
+.nav-signin {
+  background: var(--nav-accent);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.9rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.nav-signin:hover {
+  background: #d62e3f;
+}
+
+.navbar-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: box-shadow 0.2s;
+}
+
+.icon-user-custom svg {
+  width: 30px;
+  height: 30px;
+}
+
+.nav-profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  width: 150px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(97,57,226,0.15);
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  padding: 6px 0;
+  animation: fadeInMenu 0.2s;
+  z-index: 101;
+}
+
+.navbar-profile:hover .nav-profile-dropdown,
+.navbar-profile:focus-within .nav-profile-dropdown {
+  display: flex;
+}
+
+.nav-profile-dropdown li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 8px 16px;
+  font-family: 'Inter', Arial, sans-serif;
+  transition: background 0.2s, color 0.17s;
+}
+
+.nav-profile-dropdown li:hover {
+  background: var(--nav-menu-hover);
+  color: var(--nav-accent);
+}
+
+.nav-profile-dropdown img {
+  width: 16px;
+}
+
+.nav-profile-dropdown hr {
+  border: none;
+  border-top: 1px solid #e4e4e4;
+}
+
+@keyframes fadeInMenu {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .navbar-modern {
+    padding: 0.6rem 0.8rem;
+  }
+  .nav-logo {
+    font-size: 1.3rem;
+  }
+  .navbar-menu {
+    font-size: 0.85rem;
+    gap: 1rem;
+  }
+  .navbar-right {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-hamburger {
+    display: flex;
+  }
+  .navbar-menu {
+    position: absolute;
+    flex-direction: column;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 56px;
+    width: 90vw;
+    max-width: 90vw;
+    background: var(--nav-mobile-bg);
+    border-radius: 1rem;
+    z-index: 1001;
+    padding: 1rem 0;
+    box-shadow: 0 4px 20px rgba(97,57,226,0.15);
+    display: none;
+  }
+  .navbar-menu.show-mobile {
+    display: flex;
+  }
+}
